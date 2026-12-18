@@ -1,0 +1,38 @@
+name: Java JDK 17 Compile, Equivalence Test & Checkstyle
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  java-quality:
+    name: Compile, Test & Checkstyle (T2 UserService)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Compile Java sources (javac)
+        run: |
+          javac -version
+          javac UserService.java UserServiceRefactored.java UserServiceTest.java
+
+      - name: Run behavior equivalence tests
+        run: java UserServiceTest
+
+      - name: Download Checkstyle & run google_checks on UserService vs UserServiceRefactored
+        run: |
+          curl -sSL -o checkstyle.jar https://github.com/checkstyle/checkstyle/releases/download/checkstyle-10.21.4/checkstyle-10.21.4-all.jar
+          echo "=== CHECKSTYLE BEFORE (UserService.java) ==="
+          java -jar checkstyle.jar -c /google_checks.xml UserService.java || true
+          echo ""
+          echo "=== CHECKSTYLE AFTER (UserServiceRefactored.java) ==="
+          java -jar checkstyle.jar -c /google_checks.xml UserServiceRefactored.java || true
