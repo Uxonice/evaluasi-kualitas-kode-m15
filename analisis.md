@@ -1,5 +1,14 @@
 # Analisis Studi Kasus Manual T2 — `UserService.java` (Minggu 15)
 
+- **Mata Kuliah**: Standarisasi Coding — Golongan E (Politeknik Negeri Jember)
+- **Dosen Pengampu**: Didit Rahmat Hartadi, S.Kom, MT
+- **Penyusun T2 (Individu)**: Ahmad Naufal Yusriyan (`E41251601`)
+- **Anggota Kelompok Minggu ke-15 (T3–T5)**:
+  1. Ahmad Naufal Yusriyan (`E41251601`) — Koordinator
+  2. Irzal Amru Alqahtani (`E41251558`) — Analis Tools
+  3. Aliefian Cahya Nugraha (`E41252044`) — Analis Metrik
+  4. Abdul Aziz Nurullah (`E41251866`) — Penulis Laporan
+
 ## 1. Perhitungan Cyclomatic Complexity (CC) Manual
 
 Rumus McCabe untuk satu metode tunggal: `CC = 1 + jumlah decision point` (`if`, `else if`, `for`, `while`, `case`, `&&`, `||`, `catch`, `?:`).
